@@ -1,0 +1,64 @@
+{
+  "info": {
+    "_postman_id": "1a6ad085-fc46-4abe-9298-1d1796ea0073",
+    "name": "Zenith Payment Log",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60785276",
+    "_collection_link": "https://go.postman.co/collection/60785276-1a6ad085-fc46-4abe-9298-1d1796ea0073?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "POST payment log",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Logger accepted the event', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.accepted).to.eql(true);",
+              "  pm.expect(body.event_id).to.eql('evt_zenith_001');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt_zenith_001\",\n  \"session_id\": \"cs_test_zenith_001\",\n  \"amount_total\": 4900,\n  \"currency\": \"usd\",\n  \"payment_status\": \"paid\",\n  \"customer_email\": \"billing@example.com\",\n  \"plan\": \"starter_monthly\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8001/internal/payment-log",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8001",
+          "path": [
+            "internal",
+            "payment-log"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
